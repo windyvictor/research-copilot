@@ -1,6 +1,6 @@
 interface:
-  display_name: "科研协作助手"
-  short_description: "严谨协作完成推导、选题、研究设计、算法实验与复现核验"
-  default_prompt: "使用 $research-copilot 严谨推进这个科研问题，明确假设、验证路径、证据和完成条件。"
+  display_name: "证明与实验助手"
+  short_description: "核对与补写证明，设计、运行和核查算法实验，用脚本检查稿件语言"
+  default_prompt: "使用 $research-copilot 处理这个证明或实验问题，写清假设、依据和仍有的缺口。"
 policy:
   allow_implicit_invocation: true

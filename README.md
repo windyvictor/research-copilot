@@ -2,54 +2,40 @@
 
 English | [中文](README.cn.md) · [Research Skillbox](https://github.com/windyvictor/research-skillbox)
 
-A rigorous research collaboration skill for mathematics, optimization, machine learning, related theory, algorithms, computational experiments, empirical design, novelty analysis, and research workflow planning.
+A skill for proofs, experiments, and manuscript language checks in mathematics, optimization, and machine learning.
 
-## Why this skill
+## What it does
 
-Research problems rarely fit a single prompt. A proof depends on hidden assumptions; a novelty claim depends on component-level literature; an experiment can run while implementing the wrong method; a reproduced table may still use leaked data. This skill treats each of these as a different verification problem.
+- **Proofs and derivations.** States every assumption, checks each step against its justification, and tests boundary cases and counterexamples. Includes specific checks for KKT conditions and projection equations, Lyapunov functions, convergence rates, complementarity constraints, complex variables, and distributionally robust reformulations. Most topics include an example small enough to verify by hand.
+- **Algorithm and numerical experiments.** Matches code to formulas, audits data leakage, and sets rules for fair comparison, ablation, and run records. Includes specific checks for optimization benchmarks, neural ODEs, clustering, portfolio backtests, and Wasserstein radius selection.
+- **Empirical research design.** Covers scales, causal questions, and qualitative material.
+- **Language checks.** Scripts list long sentences, stock phrases, and inconsistent terms for a person to review.
 
-### What you get
-
-- Proofs and derivations with definitions, domains, dimensions, boundary cases, and missing conditions exposed
-- Novelty maps that compare mechanisms and formulas rather than keyword combinations
-- Experiment plans with baselines, ablations, leakage checks, metrics, and stopping conditions
-- Reproduction records that distinguish code execution, implementation fidelity, and result agreement
-- A cross-stage research plan only when the task genuinely spans several stages
-
-**Workflow:** classify the research task → expose assumptions → choose the required proof, search, computation, or experiment → execute → verify the observable result.
-
-## Use it for
-
-- Proofs and derivations
-- Assumption, boundary, and counterexample checks
-- Research design and structural novelty analysis
-- Algorithm implementation and numerical experiments
-- Baseline reproduction, ablation, and data-leakage audits
-- Empirical and qualitative research design
-- Scientific writing checks when argument and evidence matter
+Paper writing, paper reading, topic review, and grant proposals belong to other skills in the collection.
 
 ## Contents
 
-- `SKILL.md`: task classification and general research workflow
+- `SKILL.md`: task routing, three core rules, and completion criteria
 - `references/mathematical-proof.md`: proofs and derivations
-- `references/novelty-analysis.md`: component and mechanism comparison
-- `references/research-design.md`: problem and method design
-- `references/algorithm-experiment.md`: algorithm and experiment analysis
-- `references/ai-experiment-workflow.md`: implementation, execution, and reproducibility
+- `references/experiments.md`: algorithm and numerical experiments
 - `references/empirical-research-design.md`: empirical methods
-- `scripts/`: controlled-writing checkers
+- `references/controlled-scientific-writing.md`: language rules, exemptions, and script usage
+- `scripts/`: language checkers (Python 3 standard library only)
+- `assets/`: word lists
 - `tests/`: checker regression tests
-- `evals/`: behavioral cases
+- `evals/`: trigger and behavior cases
 
-## Core rule
+## Core rules
 
-A claim is only as strong as its proof, data, computation, or verified source. Distinguish code that runs, an implementation that matches the target method, and results that reproduce a reported claim. “Not found” is not “does not exist.”
+1. Do not fabricate theorems, references, data, or results.
+2. Numerical results do not prove a theorem.
+3. "Not found" does not mean "does not exist."
 
 ## Quick check
 
 ```bash
 python3 scripts/check_controlled_writing.py manuscript.md
-python3 -m unittest discover -s tests -v
+python3 -B -m unittest discover -s tests -v
 ```
 
 ## Install
@@ -62,4 +48,3 @@ ln -s "$PWD/research-copilot" ~/.agents/skills/research-copilot
 ## License
 
 MIT. Third-party standards, papers, and quoted materials retain their original rights.
-

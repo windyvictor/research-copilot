@@ -2,126 +2,70 @@
 
 [English](README.md) | 中文 · [Research Skillbox 总导航](https://github.com/windyvictor/research-skillbox)
 
-> **严谨科研协作总入口** —— 数学证明、理论推导、论文写作与修改、论文审阅、文献调研、
-> 创新性分析、科研选题、算法与数值实验；另附语言层的机械质量底线（受控语言科研适配版），
-> 可用脚本检查句长、被动、名词化、术语一致性与 AI 套话。
+> 数学、优化和机器学习研究用的证明、实验与语言检查技能。它帮助研究者查出证明的缺口、实验的漏洞和稿件的语言问题。
 
-## 解决什么问题
+## 能做什么
 
-把「看起来像学术」和「真正对科研有帮助」区分开。核心目标：
+- **证明与推导。** 写清假设，逐步核对依据，查边界和反例。附有专题核对办法：KKT 与投影方程、单调性与 Lyapunov 函数、收敛速率、指标分块、互补约束、复变量、鲁棒重写。多数专题配有能手算的小例子。
+- **算法与数值实验。** 实现与公式对照，防数据泄露，公平比较，消融，运行记录。附有优化算法、神经 ODE、聚类、投资组合回测和鲁棒半径的专门要求。
+- **实证研究设计。** 问卷与量表、因果问题、质性材料。
+- **语言检查。** 用脚本列出过长的句子、套话、名词化和用词不一致的线索，由人判断。
 
-- 事实有依据，不虚构论文、DOI、定理、数据；
-- 数学推导可检查，不跳过决定性步骤；
-- 假设清楚可见，不确定性不被流畅语言掩盖；
-- 写作按真实论证过程组织，语言强度匹配证据强度；
-- 创新性分析逐组件检查机制，而不是只看关键词组合。
+写论文、读论文、查新选题和写基金申请书，请用技能库里的其他技能。
 
-## 你会得到什么
+## 用法举例
 
-- 写清定义域、维数、参数、正则性和边界情形的证明或推导
-- 按组件、核心公式和机制比较的创新性地图，而不是关键词查重
-- 包含基线、消融、泄露检查、指标和停止条件的实验方案
-- 区分“代码跑通、实现一致、结果复现”的运行与复现记录
-- 只有任务真正跨阶段时才给出的科研工作流，不让规划替代执行
-
-工作路径是：**判断科研任务类型 → 暴露关键假设 → 选择证明、检索、计算或实验 → 实际执行 → 核对可观察结果**。每项结论都要能指回证明、数据、运行记录或可靠来源。
-
-## 何时触发
-
-数学、优化、机器学习及相关方向的科研任务：证明与推导、学术写作与修改、审阅与错误检查、
-文献调研与创新性分析、选题与方法设计、算法代码与数值实验、LaTeX。
-**不触发**：简单翻译、单词解释、日常软件操作、闲聊等不需要科研推理的任务。
-
-技能内部将任务分 8 类并路由到对应 reference；其中第 8 类（语言质量检查）是交付前的
-机械清污，不属于科研推理本身。
+> 「检查这个 Lyapunov 证明，指出缺了哪些条件。」
+> 「这个投影神经网络的平衡点和 KKT 点等价吗？」
+> 「先标准化再划分数据，这样做有没有问题？」
+> 「我只在三个例子上比过，能说这个算法更快吗？」
+> 「投稿前把全文跑一遍语言检查。」
 
 ## 内容结构
 
 ```text
 research-copilot/
-├── SKILL.md                                   # 触发条件、通用科研工作流、证据层级、禁止事项、自检清单
-├── README.md
+├── SKILL.md                                # 任务分流、三条底线、完成标准
 ├── references/
-│   ├── academic-writing.md                    # 科学内容与论证：语言强度匹配证据强度
-│   ├── controlled-scientific-writing.md       # 语言层机械底线：四档阈值、学术豁免清单、中文受控写法（v2 新增）
-│   ├── mathematical-proof.md
-│   ├── paper-review.md
-│   ├── novelty-analysis.md
-│   ├── research-design.md
-│   ├── ai-workflow-planning.md                # 科研 AI 工具选择、人机分工与验证节点
-│   ├── ai-experiment-workflow.md              # 数据、基线复现、消融、运行与图表验收
-│   ├── empirical-research-design.md           # 量表、因果问题、质性材料与分析边界
-│   └── algorithm-experiment.md
+│   ├── mathematical-proof.md               # 证明与推导
+│   ├── experiments.md                      # 算法与数值实验
+│   ├── empirical-research-design.md        # 量表、因果问题、质性材料
+│   └── controlled-scientific-writing.md    # 语言检查的规则、豁免和脚本说明
 ├── scripts/
-│   ├── check_controlled_writing.py            # 统一入口（推荐）：按行判语言 → 分发引擎 → 应用学术豁免
-│   ├── check_ste_compliance.py                # 英文引擎（ASD-STE100 Issue 9 可机械判定子集）
-│   └── check_plain_language.py                # 中文引擎（中文受控写法 + 通用可读性）
-└── assets/
-    ├── ste-unapproved-words.tsv               # 科研定制版受控词表（243 条，剔除数学/ML 误报词）
-    └── academic-domain-terms.txt              # 领域术语豁免表（138 条，逐条注明豁免理由）
+│   ├── check_controlled_writing.py         # 统一入口，平时只用这个
+│   ├── check_ste_compliance.py             # 英文引擎
+│   └── check_plain_language.py             # 中文引擎
+├── assets/
+│   ├── ste-unapproved-words.tsv            # 受控词表，243 条
+│   └── academic-domain-terms.txt           # 学科术语豁免表，139 条
+├── tests/                                  # 脚本的回归测试
+└── evals/                                  # 触发与行为测试用例
 ```
 
-依赖 Python 3 标准库，无第三方包。
+## 语言检查脚本
 
-本目录可独立安装。AI 科研流程、实验和实证设计资料已按任务融合，来源与适用边界见各文件末尾，无需安装原方法论技能。
-
-## 语言体检（v2）
+只依赖 Python 3 标准库。
 
 ```bash
-python3 scripts/check_controlled_writing.py 稿件.md              # 学术档，默认
-python3 scripts/check_controlled_writing.py 稿件.md --mode ste   # 严格档，用于对照
+python3 scripts/check_controlled_writing.py 稿件.md              # 论文，默认档
+python3 scripts/check_controlled_writing.py 操作规程.md --mode ste  # 操作规程、安全须知
 python3 scripts/check_controlled_writing.py 中文稿.md --lang zh
-python3 scripts/check_controlled_writing.py 稿件.md --no-dictionary  # 只查结构类
-python3 scripts/check_controlled_writing.py 稿件.md --json --strict  # hard 级问题时退出码 1
+python3 scripts/check_controlled_writing.py 稿件.md --no-dictionary  # 只查句子结构
+python3 scripts/check_controlled_writing.py 稿件.md --json --strict  # 有 hard 级命中时退出码 1
 ```
 
-两处易错点：
+论文不要用 `--mode ste`，它会把 `may`、`should`、`assume`、`bounds` 报成违规。脚本跳过代码、公式、引文和链接，只报线索。退出码 2 表示执行失败，不能当作通过。
 
-1. **不要用严格 STE 档审理论文**——那会把必需的 hedging（`may`、`should`）和数学术语
-   （`assume`、`denote`、`bounds`）判成违规。默认 academic 档已经处理好这些。
-2. `--mode ste` 的用途是写**操作规程、实验安全须知、数据采集 SOP**，或用于对照查看
-   那些被学术豁免屏蔽掉的条目。
+运行测试：`python3 -B -m unittest discover -s tests -v`
 
-脚本只报线索，不做终判：术语与冗词的区分、hedging 是否恰当，机器判不了，必须人工确认。
-统一入口跳过代码、公式、引文、链接目标和路径，并保留原始行号。文本报告不按分数评价稿件。
-执行失败返回退出码 2，不能视为通过。所需脚本与词表均在本技能目录内。
+## 参考资料
 
-验证检查器：`python3 -B -m unittest discover -s tests -v`。
+各附件在用到的地方给出链接。语言检查部分的来源：
 
-## 参考资料 / 灵感来源
-
-> 本节逐条列明参考来源、作者与借鉴内容，供追溯与致谢。
-> 本技能为下列材料的**功能性提炼、改写与再组织**，相关权利归原作者与权利方所有；
-> 如有疏漏或异议，欢迎提 Issue，我们会立即调整或删除。
-
-| 来源 | 作者 / 出处 | 借鉴内容 |
+| 来源 | 出处 | 用在哪里 |
 |---|---|---|
-| *ASD-STE100 Simplified Technical English*, Issue 9（2025-01-15） | ASD（欧洲航空航天与防务工业协会），© ASD 2025；官方免费下载：<https://www.asd-ste100.org> | **语言层机械底线的受控语言底座**（v2）：53 条规则的可机械判定子集、未核准词机制；已做**科研适配**——新增学术规则豁免层 + 138 条领域术语表，避免把 hedging 与数学用语误判为违规 |
-| clear-explainer（历史来源，所需文件已内置） | 本仓库作者 | v2 并入其 R1「受控文字」的阈值体系与检查脚本，并向科研场景适配（统一入口脚本、中英自动分派、去 AI 味套话计数） |
-| 数学证明规范、审阅清单、创新性分析框架、选题方法等科研工作流 | **原创** | 7 类科研任务的完整工作流、证据层级、禁止事项与自检清单 |
-
-> 如后续引入外部方法论，请在本表增补署名。
-
-## 典型用法
-
-> 「帮我检查这个证明的每一步，找出隐含假设。」
-> 「这段引言审稿人说太像 AI 写的，改掉。」（先跑 `academic-writing` 的论证规则，再跑语言体检）
-> 「这两个工作是不是重复的？逐组件分析创新性。」
-> 「投出前把全文过一遍语言体检。」（academic 档检查；需要核对豁免项时再用 ste 档对照）
-
-## 版本
-
-- v1（2026-09-22 前）：初版。数学模型/优化方向的科研协作 Skill，7 类任务 + 6 份 references。
-- **v2（2026-10-03）**：并入 clear-explainer（原 output-escalation）技能的 R1「受控文字」部分，并做科研适配。
-  - 新增 `references/controlled-scientific-writing.md`：把原本定性的写作建议换成可判定的阈值
-    （句长 35 词 / 40 字、段落 8 句、名词串 3 词）与可执行的检查。
-  - 受控语言源码：ASD-STE100 Issue 9（2025-01-15），全部词条回原书逐条核对页码。
-  - **关键设计**：发现完整 STE 与学术写作存在方向性冲突（`may`/`should` 未核准会删掉
-    本技能自己要求的 hedging；`assume→THINK`、`bounds→LIMIT` 会破坏数学表达），
-    因此新增两个豁免层——academic 模式的规则豁免表 + 138 条领域术语表。
-  - 新增统一入口脚本（中英自动分派、学术豁免后处理、去 AI 味套话计数），
-    并修正上游脚本的一处漏报 bug 与屈折缺失。
-  - 任务分类新增第 8 类；内部检查清单新增第 11 项。详见 `SKILL.md` 第 12 节。
+| *ASD-STE100 Simplified Technical English*, Issue 9（2025-01-15） | ASD（欧洲航空航天与防务工业协会），© ASD 2025；官方下载：<https://www.asd-ste100.org> | 可机械判定的规则子集和未核准词，按学术写作的需要增加了豁免 |
+| clear-explainer（早期名称 output-escalation） | 本仓库作者 | 阈值体系与检查脚本 |
 
 ## 安装
 
@@ -130,4 +74,4 @@ git clone https://github.com/windyvictor/research-copilot.git
 ln -s "$PWD/research-copilot" ~/.agents/skills/research-copilot
 ```
 
-其他宿主请把仓库放入对应的 skills 目录。运行检查器不会替代证明、实验或人工学术判断。
+其他宿主把仓库放入对应的 skills 目录即可。许可证为 MIT，第三方标准、论文和引文的权利归原作者。
